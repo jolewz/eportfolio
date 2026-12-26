@@ -5,7 +5,7 @@ const IRIS_TEXT = "OLEVPAJU";            // letters in the colored part
 const WHITE_TEXT = "wakeuptoreality";    // letters in the white part
 const SKIN_TEXT = "abcdefghijklmnopqrstuvwxyz0123456789";
 const FOLLOW_SPEED = 7;                  // higher = the eye reacts faster
-const DIMMED = 0.46;                     // eye brightness behind your content (0 to 1)
+const DIMMED = 0.3;                     // eye brightness behind your content (0 to 1)
 
 const COLORS = {
   skin: ["#17171c", "#1f1f27", "#2a2933"],
