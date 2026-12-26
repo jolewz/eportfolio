@@ -21,6 +21,8 @@ const COLORS = {
 // ---------- Setup ----------
 const canvas = document.getElementById("eye");
 const ctx = canvas.getContext("2d");
+// Visitors who turned off animations on their device: the eye still follows the
+// mouse, but it doesn't blink, flicker or look around by itself
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let width, height, cellW, cellH, cols, rows;
@@ -154,11 +156,13 @@ function target(time) {
     const length = Math.max(1, Math.hypot(x, y));
     return { x: x / length, y: y / length };
   }
+  if (calm.matches) return { x: 0, y: 0 };
   // No mouse: look around slowly
   return { x: Math.sin(time / 1700) * 0.7, y: Math.sin(time / 2300) * 0.5 };
 }
 
 function blink(time) {
+  if (calm.matches) return 1;
   if (blinkStart < 0 && time > nextBlink) blinkStart = time;
   if (blinkStart < 0) return 1;
   const progress = (time - blinkStart) / 260;
@@ -171,7 +175,6 @@ function blink(time) {
 }
 
 function frame(time) {
-  if (calm.matches) return;
   const seconds = Math.min(0.1, (time - lastTime) / 1000);
   lastTime = time;
 
@@ -181,24 +184,13 @@ function frame(time) {
   gaze.y += (goal.y - gaze.y) * step;
 
   // Swap a few letters
-  const swaps = Math.ceil(shuffle.length * 0.12 * seconds);
+  const swaps = calm.matches ? 0 : Math.ceil(shuffle.length * 0.12 * seconds);
   for (let n = 0; n < swaps; n++) {
     shuffle[Math.floor(Math.random() * shuffle.length)] += 1 + Math.floor(Math.random() * 7);
   }
 
   draw(blink(time));
   requestAnimationFrame(frame);
-}
-
-// Visitors who ask their device for less motion get a still eye
-function start() {
-  if (calm.matches) {
-    gaze.x = gaze.y = 0;
-    draw(1);
-  } else {
-    lastTime = performance.now();
-    requestAnimationFrame(frame);
-  }
 }
 
 // Fade the eye while scrolling down, so the text stays readable
@@ -221,12 +213,8 @@ for (const type of ["touchstart", "touchmove"]) {
 }
 document.documentElement.addEventListener("mouseleave", () => { pointer = null; });
 window.addEventListener("scroll", fade, { passive: true });
-window.addEventListener("resize", () => {
-  resize();
-  if (calm.matches) draw(1);
-});
-calm.addEventListener("change", start);
+window.addEventListener("resize", resize);
 
 resize();
 fade();
-start();
+requestAnimationFrame(frame);
