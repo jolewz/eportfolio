@@ -8,6 +8,8 @@
 </head>
 <body>
 
+  <canvas id="eye" aria-hidden="true"></canvas>
+
   <header class="navbar">
     <nav class="nav-left" aria-label="Main">
       <a href="#about">About</a>
@@ -26,11 +28,16 @@
   </header>
 
   <main>
+    <!-- Empty first screen, so the eye is seen on its own -->
+    <div class="hero"></div>
+
     <section id="about"><h2>About</h2></section>
     <section id="projects"><h2>Projects</h2></section>
     <section id="playground"><h2>Playground</h2></section>
     <section id="contact"><h2>Contact</h2></section>
   </main>
+
+  <script src="script.js"></script>
 
 </body>
 </html>
