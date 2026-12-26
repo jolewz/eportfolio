@@ -13,7 +13,7 @@ const COLORS = {
   white: ["#6d6a72", "#a5a19f", "#dedad0"],
   corner: ["#8a3f55"],
   // From the pupil outwards
-  iris: ["#ffb52e", "#ffe14d", "#c6ff3d", "#3dffa2", "#25d5e8", "#3a86ff", "#5b3df5"],
+  iris: ["#ff5f2e", "#bd2020", "#ff0404", "#bb2525", "#e82525", "#cf1d1d", "#fd0000"],
   pupil: ["#1b1430"],
   shine: ["#ffffff"],
 };
